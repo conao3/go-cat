@@ -1,4 +1,8 @@
-# go-cat
+<p align="center"><img src="docs/assets/banner.png" alt="go-cat: A simple Go version of cat that prints files or standard input" width="880"></p>
+<p align="center"><strong>A simple Go version of cat that prints files or standard input</strong></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/go-cat" alt="License"></a> <a href="https://github.com/conao3/go-cat/stargazers"><img src="https://img.shields.io/github/stars/conao3/go-cat?style=flat" alt="GitHub stars"></a></p>
+<p align="center"><a href="#install">Install</a> | <a href="#usage">Usage</a></p>
+<h1>go-cat</h1>
 
 Simple implementation of `cat`.
 
