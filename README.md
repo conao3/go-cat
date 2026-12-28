@@ -1,15 +1,15 @@
 <p align="center"><img src="docs/assets/banner.png" alt="cat: A simple Go version of cat that prints files or standard input" width="880"></p>
 <p align="center"><strong>A simple Go version of cat that prints files or standard input</strong></p>
 <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/go-cat" alt="License"></a> <a href="https://github.com/conao3/go-cat/stargazers"><img src="https://img.shields.io/github/stars/conao3/go-cat?style=flat" alt="GitHub stars"></a></p>
-<p align="center"><a href="#install">Install</a> | <a href="#usage">Usage</a></p>
-<h1>cat</h1>
+<p align="center"><a href="#install">Install</a> | <a href="#usage">Usage</a> | <a href="#license">License</a></p>
 
-Copy files or standard input to standard output. By default, go-cat copies
-bytes unchanged, including CRLF line endings and files without a final newline.
+# cat
+
+Many line-based text wrappers normalize line endings or append trailing newlines, which breaks byte-sensitive fixtures and CRLF files. `cat` (installed as `go-cat`) is a Go implementation of `cat` that copies files and standard input byte for byte, preserving CRLF sequences and missing trailing newlines while supporting optional line numbering.
 
 ## Install
 
-With Go 1.27.4 or later, run this from the repository checkout:
+Requires Go 1.27 or newer:
 
 ```sh
 go install .
@@ -17,45 +17,37 @@ go install .
 
 ## Usage
 
+Concatenate one or more files to standard output:
+
+```sh
+go-cat file1.txt file2.txt
+```
+
+Number all output lines with `-n` or `--number`:
+
+```sh
+go-cat -n notes.txt
+```
+
+Example output:
+
 ```text
-go-cat [OPTIONS] [FILE...]
+     1	First line
+     2	Second line
 ```
 
-Files are copied in the order given. With no files, or with `-` as a file,
-go-cat reads standard input. A second `-` reads the same stream from its current
-position, usually already at EOF. Use `--` before a filename that begins with
-a dash, and use `./-` for a file literally named `-`.
+Read from standard input when no file paths are provided:
 
 ```sh
-go-cat first.txt second.txt
-printf 'from stdin\n' | go-cat header.txt - footer.txt
-go-cat -- -notes.txt
+printf 'hello\r\nworld' | go-cat
 ```
 
-`-n` (or `--number`) numbers every output line, including blank lines, starting
-at 1. Numbering follows the combined stream: if one file ends without a newline,
-the next input continues that line.
+### Capabilities
 
-```sh
-go-cat -n first.txt second.txt
-```
+- Copies file contents and standard input without altering CRLF endings or missing trailing newlines.
+- Supports `-n` and `--number` for 1-based line numbering.
+- Run the test suite locally with `go test ./...`.
 
-`-i FILE` (or `--input=FILE`) remains supported for a single input; use it
-instead of positional filenames. `-i -` still reads standard input.
+## License
 
-```sh
-go-cat -i notes.txt
-printf 'from stdin\n' | go-cat -i -
-go-cat --help
-```
-
-If an input cannot be opened or read, go-cat prints a diagnostic and continues
-with the remaining inputs. An output error stops the copy. Both cases exit with
-a nonzero status.
-
-## Development
-
-```sh
-go test ./...
-go vet ./...
-```
+Licensed under the Apache-2.0 License. See [LICENSE](LICENSE) for details.
